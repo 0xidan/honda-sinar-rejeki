@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
 <title>Honda Sinar Rejeki — Katalog Motor Honda</title>
 <meta name="description" content="Honda Sinar Rejeki — katalog motor Honda: lihat unit, harga, simulasi kredit, lalu tanya langsung via WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,13 +33,18 @@ h1,h2,h3,.display{font-family:"Archivo",sans-serif;line-height:1.12;letter-spaci
 
 .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
 .topbar .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
-.brand{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.15rem;letter-spacing:.02em}
-.brand span{color:var(--accent)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:"Archivo",sans-serif;font-weight:900;font-size:1.15rem;letter-spacing:.02em}
+.brand-logo{height:42px;width:auto;filter:drop-shadow(0 4px 14px rgba(212,0,0,.45))}
+.hero-logo{height:86px;width:auto;margin-bottom:18px;filter:drop-shadow(0 10px 28px rgba(212,0,0,.55))}
+.hero-img{position:relative}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(10,14,24,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:10px 14px}
+.hero-badge img{height:52px;width:auto}
+.brand-text span{color:var(--accent)}
 .topbar nav{margin-left:auto;display:flex;gap:6px;align-items:center}
 .topbar nav a{padding:10px 12px;border-radius:10px;font-weight:600;font-size:.92rem;color:#dbe2ef}
 .topbar nav a:hover{background:rgba(255,255,255,.08);color:#fff}
 .topbar .wa-btn{margin-left:6px}
-@media(max-width:640px){.topbar nav a:not(.wa-btn){display:none}.brand{font-size:.98rem;white-space:nowrap}}
+@media(max-width:640px){.topbar nav a:not(.wa-btn){display:none}.brand{font-size:.92rem;white-space:nowrap;gap:7px}.brand-logo{height:34px}.hero-logo{height:68px}}
 
 .wa-btn{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#fff!important;font-weight:800;
   padding:11px 18px;border-radius:999px;border:0;transition:background .15s,transform .15s}
@@ -185,7 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#atas">HONDA SINAR <span>REJEKI</span></a>
+    <a class="brand" href="#atas"><img class="brand-logo" src="assets/honda-logo.svg" alt="Logo Honda"><span class="brand-text">HONDA SINAR <span>REJEKI</span></span></a>
     <nav>
       <a href="#katalog">Katalog</a>
       <a href="#cara-beli">Cara Beli</a>
@@ -201,7 +207,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <div class="hero" id="atas">
   <div class="wrap">
     <div>
-      <span class="tag">Jual Beli Motor Honda</span>
+      <img class="hero-logo" src="assets/honda-logo.svg" alt="Logo Honda">
+      <br><span class="tag">Jual Beli Motor Honda</span>
       <h1>Cari motor Honda? Lihat unitnya, <em>langsung tanya via WA.</em></h1>
       <p>Semua unit tampil lengkap dengan foto, tahun, kilometer, dan harga. Tinggal klik tombol WhatsApp di motor yang kamu suka — pesannya sudah terisi otomatis.</p>
       <div class="hero-cta">
@@ -217,7 +224,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <div><b>Surat Lengkap</b><small>STNK + BPKB</small></div>
       </div>
     </div>
-    <div class="hero-img"><img src="assets/adv.jpg" alt="Honda ADV 160 warna abu" fetchpriority="high"></div>
+    <div class="hero-img"><img src="assets/adv.jpg" alt="Honda ADV 160 warna abu" fetchpriority="high"><div class="hero-badge"><img src="assets/honda-logo.svg" alt="Logo Honda"></div></div>
   </div>
 </div>
 
