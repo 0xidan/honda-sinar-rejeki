@@ -180,6 +180,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 .sim .result b{font-family:"Archivo",sans-serif;font-size:1.3rem;color:var(--accent-ink)}
 .sim .result small{display:block;color:var(--muted);font-weight:700}
 .sheet .wa-btn{width:100%;justify-content:center;padding:15px;font-size:1.02rem}
+.promo{background:linear-gradient(90deg,#b91c1c,#ea580c);color:#fff}
+.promo .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:16px 20px}
+.promo b{font-family:Archivo,sans-serif;font-size:1.1rem}
+.promo .wa-btn{background:#fff;color:#b91c1c!important;margin-left:auto}
+.count{color:var(--muted);font-weight:700;font-size:.9rem}
+.fav{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.1rem;color:#94a3b8}
+.fav[aria-pressed="true"]{color:#dc2626}
+.tenors{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tenors button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;min-height:40px}
+.tenors button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.compare{overflow-x:auto}
+.compare table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:560px}
+.compare th,.compare td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}
+.compare th{background:var(--chip)}
 .sheet .fine{color:var(--muted);font-size:.82rem;text-align:center;margin-top:10px}
 </style>
 </head>
@@ -232,6 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   </div>
 </div>
 
+<div class="promo"><div class="wrap"><b>Gebyar Promo Spesial Motor Honda</b><span>Cash &amp; Kredit — DP ringan, proses dibantu sampai ACC. Promo contoh, konfirmasi via WA.</span><a class="wa-btn" data-wa="Halo HSRC Honda Sinar Rejeki, saya mau info promo cash & kredit bulan ini.">Info Promo</a></div></div>
 <section id="katalog">
   <div class="wrap">
     <div class="sec-head">
@@ -254,6 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="q" type="search" placeholder="Cari motor… mis. PCX" aria-label="Cari motor">
       </label>
+      <select class="sort" id="budget" aria-label="Budget"><option value="0">Semua budget</option><option value="20000000">≤ Rp20 jt</option><option value="25000000">≤ Rp25 jt</option><option value="30000000">≤ Rp30 jt</option></select>
       <select class="sort" id="sort" aria-label="Urutkan">
         <option value="populer">Paling dicari</option>
         <option value="murah">Harga termurah</option>
@@ -262,10 +278,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       </select>
     </div>
 
-    <div class="grid" id="grid"></div>
+    <p class="count" id="count" style="margin-bottom:14px"></p><div class="grid" id="grid"></div>
+  </div>
+<details><summary>DP paling kecil berapa?</summary><p>Simulasi di web mulai DP 10% dari harga. DP lebih besar bikin angsuran dan total bayar lebih ringan — geser slider di detail unit buat lihat bedanya.</p></details>
+    <details><summary>Bisa test ride dulu?</summary><p>Bisa, datang ke toko bawa KTP. Chat WA dulu biar unitnya disiapkan.</p></details>
   </div>
 </section>
 
+<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><h2>Bandingkan Unit</h2><p>Semua unit contoh dalam satu tabel — harga, km, dan estimasi angsuran DP 20% tenor 24 bulan.</p></div></div><div class="compare" id="compare"></div></div></section>
 <section class="steps" id="cara-beli">
   <div class="wrap">
     <div class="sec-head"><div><h2>Cara Beli</h2><p>Tiga langkah, nggak pakai ribet.</p></div></div>
@@ -284,6 +304,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <details><summary>Bisa tukar tambah?</summary><p>Bisa, motor lamamu dinilai dulu. Kirim foto dan info motornya lewat WA biar dapat estimasi harga tukar tambahnya.</p></details>
     <details><summary>Surat-suratnya bagaimana?</summary><p>Setiap unit dilengkapi STNK dan BPKB. Pajak hidup/mati dan masa berlaku plat tertera di detail unit — kalau belum tertulis, tanyakan langsung via WA.</p></details>
     <details><summary>Bisa diantar ke rumah?</summary><p>Bisa untuk area sekitar. Ongkos antar dan jadwalnya dibicarakan di WA sebelum deal, jadi nggak ada biaya siluman.</p></details>
+  </div>
+<details><summary>DP paling kecil berapa?</summary><p>Simulasi di web mulai DP 10% dari harga. DP lebih besar bikin angsuran dan total bayar lebih ringan — geser slider di detail unit buat lihat bedanya.</p></details>
+    <details><summary>Bisa test ride dulu?</summary><p>Bisa, datang ke toko bawa KTP. Chat WA dulu biar unitnya disiapkan.</p></details>
   </div>
 </section>
 
@@ -344,7 +367,8 @@ document.querySelectorAll("[data-wa]").forEach(function(a){
 });
 document.getElementById("stat-unit").textContent = MOTORS.length + " unit";
 
-var state = { filter:"semua", q:"", sort:"populer" };
+var state = { filter:"semua", q:"", sort:"populer", budget:0 };
+var favs = {}; try{ favs = JSON.parse(localStorage.getItem("hsrc-fav")||"{}"); }catch(e){}
 var grid = document.getElementById("grid");
 
 function render(){
@@ -352,6 +376,7 @@ function render(){
     if (state.filter === "ready" && !m.ready) return false;
     if (state.filter === "hemat" && m.price >= 20000000) return false;
     if (state.filter === "premium" && m.cc !== "160 cc") return false;
+    if (state.budget && m.price > state.budget) return false;
     if (state.q && (m.name + " " + m.year + " " + m.color).toLowerCase().indexOf(state.q) === -1) return false;
     return true;
   });
@@ -363,6 +388,7 @@ function render(){
     grid.innerHTML = '<div class="empty">Nggak ketemu. Coba kata kunci lain, atau tanya stok terbaru via WA.</div>';
     return;
   }
+  document.getElementById("count").textContent = list.length + " unit ditampilkan";
   grid.innerHTML = list.map(function(m){
     var dp = Math.round(m.price * 0.2 / 100000) * 100000;
     var per = angsuran(m.price, dp, 24);
@@ -370,7 +396,7 @@ function render(){
               : (m.ready ? '<span class="badge ready">Ready</span>' : '<span class="badge">Indent</span>');
     var msg = "Halo HSRC Honda Sinar Rejeki Cicalengka, saya minat " + m.name + " " + m.year + " (" + rp(m.price) + ") di katalog. Unitnya masih ada?";
     return '<article class="card">'
-      + '<div class="ph"><img src="' + m.img + '" alt="' + m.name + ' warna ' + m.color + '" loading="lazy">' + badge + '</div>'
+      + '<div class="ph"><img src="' + m.img + '" alt="' + m.name + ' warna ' + m.color + '" loading="lazy">' + badge + '<button class="fav" data-fav="' + m.id + '" aria-pressed="' + !!favs[m.id] + '" aria-label="Simpan favorit">♥</button></div>'
       + '<div class="body">'
       +   '<h3>' + m.name + '</h3>'
       +   '<div class="specs"><span>' + m.year + '</span><span>' + m.km.toLocaleString("id-ID") + ' km</span><span>' + m.cc + '</span><span>' + m.color + '</span></div>'
@@ -383,6 +409,7 @@ function render(){
       + '</div></article>';
   }).join("");
 
+  grid.querySelectorAll("[data-fav]").forEach(function(b){ b.addEventListener("click", function(){ var id=b.getAttribute("data-fav"); favs[id]=!favs[id]; try{localStorage.setItem("hsrc-fav",JSON.stringify(favs));}catch(e){} b.setAttribute("aria-pressed",!!favs[id]); }); });
   grid.querySelectorAll("[data-detail]").forEach(function(b){
     b.addEventListener("click", function(){ openDetail(b.getAttribute("data-detail")); });
   });
@@ -399,6 +426,7 @@ document.querySelectorAll(".chip").forEach(function(c){
 document.getElementById("q").addEventListener("input", function(e){
   state.q = e.target.value.trim().toLowerCase(); render();
 });
+document.getElementById("budget").addEventListener("change", function(e){ state.budget=+e.target.value; render(); });
 document.getElementById("sort").addEventListener("change", function(e){
   state.sort = e.target.value; render();
 });
@@ -430,7 +458,7 @@ function openDetail(id){
     +   '<div class="sim"><h4>Simulasi Kredit</h4>'
     +     '<label for="dp">Uang muka (DP) <output id="dp-out"></output></label>'
     +     '<input type="range" id="dp" min="' + dpMin + '" max="' + dpMax + '" step="100000" value="' + dp0 + '">'
-    +     '<label for="tenor">Tenor <output id="tenor-out"></output></label>'
+    +     '<div class="tenors" id="tenors"></div>' + '<label for="tenor">Tenor <output id="tenor-out"></output></label>'
     +     '<input type="range" id="tenor" min="11" max="35" step="12" value="23">'
     +     '<div class="result"><div><small>Angsuran per bulan</small><b id="per-bln"></b></div>'
     +     '<div><small>Total dibayar</small><b id="total" style="font-size:1.05rem"></b></div></div>'
@@ -451,6 +479,7 @@ function openDetail(id){
       "Halo HSRC Honda Sinar Rejeki Cicalengka, saya minat " + m.name + " " + m.year + " (" + rp(m.price) + "). " +
       "Kalau kredit DP " + rp(dp) + " tenor " + tenor + " bulan, angsurannya berapa ya?");
   }
+  [11,17,23,29,35].forEach(function(t){ var b=document.createElement("button"); b.type="button"; b.textContent=t+" bln"; b.setAttribute("aria-pressed", t===+tenorEl.value); b.addEventListener("click", function(){ tenorEl.value=t; sheet.querySelectorAll("#tenors button").forEach(function(x){x.setAttribute("aria-pressed","false");}); b.setAttribute("aria-pressed","true"); update(); }); sheet.querySelector("#tenors").appendChild(b); });
   dpEl.addEventListener("input", update);
   tenorEl.addEventListener("input", update);
   update();
@@ -467,6 +496,7 @@ function closeDetail(){
 overlay.addEventListener("click", function(e){ if (e.target === overlay) closeDetail(); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDetail(); });
 
+document.getElementById("compare").innerHTML = "<table><tr><th>Unit</th><th>Tahun</th><th>Km</th><th>Harga</th><th>Angsuran/bln</th><th></th></tr>" + MOTORS.map(function(m){ var dp=Math.round(m.price*0.2/100000)*100000; return "<tr><td><b>"+m.name+"</b></td><td>"+m.year+"</td><td>"+m.km.toLocaleString("id-ID")+"</td><td>"+rp(m.price)+"</td><td>"+rp(angsuran(m.price,dp,24))+"</td><td><a class='wa-btn' style='padding:8px 14px' target='_blank' rel='noopener' href='"+waLink("Halo HSRC, saya minat "+m.name+" "+m.year+" ("+rp(m.price)+"). Masih ada?")+"'>WA</a></td></tr>"; }).join("") + "</table>";
 render();
 </script>
 </body>
