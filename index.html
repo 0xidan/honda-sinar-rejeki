@@ -229,11 +229,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.danger{color:#b91c1c;border-color:#fecaca}
 .owner .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.owner-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.owner-tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
-.owner-tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.owner-layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:20px;align-items:start}
+.owner-side{position:sticky;top:76px;background:var(--navy);color:#dbe2ef;border-radius:18px;padding:22px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.owner-brand{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.owner-brand img{width:42px;height:42px;object-fit:contain;flex:none}
+.owner-brand-name{font-family:Archivo,sans-serif;font-weight:900;color:#fff;line-height:1.15}
+.owner-brand-name span{color:var(--accent)}
+.owner-brand-tag{font-size:.74rem;opacity:.75}
+.owner-nav-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin:12px 10px 6px}
+.owner-tab{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;min-height:46px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:.95rem;text-align:left;cursor:pointer}
+.owner-tab svg{width:20px;height:20px;flex:none}
+.owner-tab:hover{background:rgba(255,255,255,.08)}
+.owner-tab[aria-selected="true"]{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff}
+.owner-side-link{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;min-height:46px;border-radius:12px;color:inherit;font-weight:700;font-size:.95rem}
+.owner-side-link svg{width:20px;height:20px;flex:none}
+.owner-side-link:hover{background:rgba(255,255,255,.08)}
+.owner-side-foot{margin-top:16px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35);border-radius:14px;padding:14px;font-size:.82rem;line-height:1.55}
+.owner-side-foot b{color:#fff}
+.owner-main{min-width:0}
 .owner-pane{display:none}.owner-pane.on{display:block}
-@media print{header,.hero,.trust,.promo,#katalog,.steps,.faq,.cta,footer,.float-wa,#minat,.no-print,.owner-tabs{display:none!important}body{background:#fff}.owner,.owner-pane{display:block!important}}
+@media(max-width:820px){
+  .owner-layout{grid-template-columns:1fr}
+  .owner{padding-bottom:96px}
+  .owner-side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:45;flex-direction:row;border-radius:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -8px 28px rgba(16,22,35,.28);border-top:1px solid rgba(249,115,22,.4)}
+  .owner-brand,.owner-nav-label,.owner-side-foot{display:none}
+  .owner-tab,.owner-side-link{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:.62rem;white-space:nowrap;min-height:54px;justify-content:center;text-align:center}
+}
+@media print{header,.hero,.trust,.promo,#katalog,.steps,.faq,.cta,footer,.float-wa,#minat,.no-print,.owner-side{display:none!important}body{background:#fff}.owner,.owner-pane{display:block!important}.owner-layout{display:block}}
 </style>
 </head>
 <body>
@@ -368,12 +390,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <section class="owner" id="owner" aria-label="Dashboard owner">
   <div class="wrap">
     <div class="sec-head"><div><h2>Dashboard Owner</h2></div></div>
+    <div class="owner-layout">
+    <aside class="owner-side no-print" aria-label="Menu dashboard owner">
+      <div class="owner-brand"><img src="assets/honda-logo.svg" alt="Logo Honda"><div><div class="owner-brand-name">HONDA SINAR <span>REJEKI</span></div><div class="owner-brand-tag">Dashboard Owner</div></div></div>
+      <div class="owner-nav-label">Menu Utama</div>
+      <div role="tablist" aria-label="Tab dashboard owner">
+        <button class="owner-tab" type="button" role="tab" data-owner-tab="stok" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>Stok</button>
+        <button class="owner-tab" type="button" role="tab" data-owner-tab="laporan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17V9"/><path d="M13 17V5"/><path d="M18 17v-7"/></svg>Laporan</button>
+        <button class="owner-tab" type="button" role="tab" data-owner-tab="pengaturan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg>Pengaturan</button>
+      </div>
+      <div class="owner-nav-label">Toko</div>
+      <a class="owner-side-link" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Lihat Katalog</a>
+      <a class="owner-side-link" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Keluar Owner</a>
+      <div class="owner-side-foot"><b>Honda Sinar Rejeki</b><br>Cicalengka<br>WA Admin: 085721377783</div>
+    </aside>
+    <div class="owner-main">
     <div class="panel"><div class="owner-grid" id="owner-stats"></div></div>
-    <div class="owner-tabs no-print" role="tablist" aria-label="Tab dashboard owner">
-      <button class="owner-tab" type="button" role="tab" data-owner-tab="stok" aria-selected="true">Stok</button>
-      <button class="owner-tab" type="button" role="tab" data-owner-tab="laporan" aria-selected="false">Laporan</button>
-      <button class="owner-tab" type="button" role="tab" data-owner-tab="pengaturan" aria-selected="false">Pengaturan</button>
-    </div>
     <div class="owner-pane on" data-owner-pane="stok">
     <div class="panel">
       <h3 style="margin-bottom:14px">Stok Unit, Harga &amp; Promo</h3>
@@ -425,6 +457,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <button class="btn primary" id="own-save-settings" type="button">Simpan Pengaturan</button>
         <button class="btn danger" id="own-reset" type="button">Reset Data Contoh</button>
       </div>
+    </div>
+    </div>
     </div>
     </div>
   </div>
