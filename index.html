@@ -229,7 +229,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.danger{color:#b91c1c;border-color:#fecaca}
 .owner .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-@media print{header,.hero,.trust,.promo,#katalog,.steps,.faq,.cta,footer,.float-wa,#minat,.no-print{display:none!important}body{background:#fff}.owner{display:block!important}}
+.owner-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.owner-tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.owner-tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.owner-pane{display:none}.owner-pane.on{display:block}
+@media print{header,.hero,.trust,.promo,#katalog,.steps,.faq,.cta,footer,.float-wa,#minat,.no-print,.owner-tabs{display:none!important}body{background:#fff}.owner,.owner-pane{display:block!important}}
 </style>
 </head>
 <body>
@@ -365,8 +369,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   <div class="wrap">
     <div class="sec-head"><div><h2>Dashboard Owner</h2></div></div>
     <div class="panel"><div class="owner-grid" id="owner-stats"></div></div>
+    <div class="owner-tabs no-print" role="tablist" aria-label="Tab dashboard owner">
+      <button class="owner-tab" type="button" role="tab" data-owner-tab="stok" aria-selected="true">Stok</button>
+      <button class="owner-tab" type="button" role="tab" data-owner-tab="laporan" aria-selected="false">Laporan</button>
+      <button class="owner-tab" type="button" role="tab" data-owner-tab="pengaturan" aria-selected="false">Pengaturan</button>
+    </div>
+    <div class="owner-pane on" data-owner-pane="stok">
     <div class="panel">
-      <h3 style="margin-bottom:14px">Kelola Unit &amp; Promo</h3>
+      <h3 style="margin-bottom:14px">Stok Unit, Harga &amp; Promo</h3>
       <div class="row">
         <div><label for="own-promo-title">Judul promo</label><input id="own-promo-title"></div>
         <div><label for="own-promo-text">Isi promo</label><input id="own-promo-text"></div>
@@ -382,14 +392,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <div><label for="new-colors">Warna (pisah koma)</label><input id="new-colors" placeholder="Hitam, Putih"></div>
         <div style="display:flex;align-items:end"><button class="btn primary" id="own-add" type="button">Tambah Unit</button></div>
       </div>
-      <div class="actions no-print">
-        <button class="btn" id="own-export-stock" type="button">Export CSV Stok</button>
-        <button class="btn" id="own-print" type="button">Print Laporan</button>
-        <button class="btn danger" id="own-reset" type="button">Reset Data Contoh</button>
-      </div>
     </div>
+    </div>
+    <div class="owner-pane" data-owner-pane="laporan">
     <div class="panel">
-      <h3 style="margin-bottom:14px">Catat Lead Masuk</h3>
+      <h3 style="margin-bottom:14px">Laporan Lead Masuk</h3>
       <div class="row">
         <div><label for="leadlog-nama">Nama</label><input id="leadlog-nama"></div>
         <div><label for="leadlog-wa">No. WA</label><input id="leadlog-wa" inputmode="tel"></div>
@@ -399,7 +406,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <div style="display:flex;align-items:end"><button class="btn primary" id="own-add-lead" type="button">Simpan Lead</button></div>
       </div>
       <div style="overflow-x:auto"><table id="owner-leads"></table></div>
-      <div class="actions no-print"><button class="btn" id="own-export-leads" type="button">Export CSV Lead</button></div>
+      <div class="actions no-print">
+        <button class="btn" id="own-export-leads" type="button">Export CSV Lead</button>
+        <button class="btn" id="own-export-stock" type="button">Export CSV Stok</button>
+        <button class="btn" id="own-print" type="button">Print Laporan</button>
+      </div>
+    </div>
+    </div>
+    <div class="owner-pane" data-owner-pane="pengaturan">
+    <div class="panel">
+      <h3 style="margin-bottom:14px">Pengaturan Dealer</h3>
+      <div class="row">
+        <div><label for="set-dealer-name">Nama dealer</label><input id="set-dealer-name"></div>
+        <div><label for="set-wa">No. WA admin</label><input id="set-wa" inputmode="tel" placeholder="0857…"></div>
+        <div><label for="set-info">Alamat &amp; jam operasional</label><input id="set-info"></div>
+      </div>
+      <div class="actions no-print">
+        <button class="btn primary" id="own-save-settings" type="button">Simpan Pengaturan</button>
+        <button class="btn danger" id="own-reset" type="button">Reset Data Contoh</button>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -421,8 +447,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 
 <footer>
   <div class="wrap">
-    <span><b style="color:var(--ink)">HSRC Honda Sinar Rejeki Cicalengka</b> — WA Admin 085721377783. Unit &amp; harga contoh tinggal diganti data aslinya.</span>
-    <span>Jam operasional &amp; alamat: konfirmasi via WA (contoh, menunggu data toko)</span>
+    <span><b style="color:var(--ink)" id="dealer-name">HSRC Honda Sinar Rejeki Cicalengka</b> — WA Admin <span id="dealer-wa">085721377783</span>. Unit &amp; harga contoh tinggal diganti data aslinya.</span>
+    <span id="dealer-info">Jam operasional &amp; alamat: konfirmasi via WA (contoh, menunggu data toko)</span>
   </div>
 </footer>
 
@@ -459,10 +485,20 @@ function loadOwner(){ try{return JSON.parse(localStorage.getItem(OWNER_KEY)||"nu
 (function(){ var o=loadOwner(); if(o && o.units && o.units.length){ MOTORS.length=0; o.units.forEach(function(u){MOTORS.push(u);}); }
   if(o && o.promo){ var t=document.getElementById("promo-title"), x=document.getElementById("promo-text");
     if(t&&o.promo.title)t.textContent=o.promo.title; if(x&&o.promo.text)x.textContent=o.promo.text; } })();
-function saveOwner(){ try{localStorage.setItem(OWNER_KEY, JSON.stringify({units:MOTORS, promo:{title:document.getElementById("promo-title").textContent, text:document.getElementById("promo-text").textContent}}));}catch(e){} }
+var SETTINGS=(function(){ var o=loadOwner(); return (o&&o.settings)||{}; })();
+function saveOwner(){ try{localStorage.setItem(OWNER_KEY, JSON.stringify({units:MOTORS, promo:{title:document.getElementById("promo-title").textContent, text:document.getElementById("promo-text").textContent}, settings:SETTINGS}));}catch(e){} }
 
 function rp(n){ return "Rp" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
-var WA_ADMIN="6285721377783"; function waLink(text){ return "https://api.whatsapp.com/send?phone="+WA_ADMIN+"&text=" + encodeURIComponent(text); }
+var WA_ADMIN="6285721377783";
+function normWa(v){ var d=String(v||"").replace(/\D/g,""); if(d.indexOf("0")===0)d="62"+d.slice(1); return d; }
+function applySettings(){ if(SETTINGS.wa) WA_ADMIN=normWa(SETTINGS.wa);
+  var n=document.getElementById("dealer-name"), w=document.getElementById("dealer-wa"), i=document.getElementById("dealer-info");
+  if(n&&SETTINGS.dealer)n.textContent=SETTINGS.dealer;
+  if(w&&SETTINGS.wa)w.textContent=SETTINGS.wa;
+  if(i&&SETTINGS.info)i.textContent=SETTINGS.info;
+  document.querySelectorAll("[data-wa]").forEach(function(a){ a.href=waLink(a.getAttribute("data-wa")); }); }
+function waLink(text){ return "https://api.whatsapp.com/send?phone="+WA_ADMIN+"&text=" + encodeURIComponent(text); }
+applySettings();
 function angsuran(price, dp, tenor){ /* bunga flat contoh 1,5%/bulan dari pokok */
   var pokok = price - dp;
   return pokok / tenor + pokok * 0.015;
@@ -653,6 +689,9 @@ function renderOwner(){ if(!document.getElementById("owner").classList.contains(
     +'<div class="stat"><small>Total stok</small><b>'+stok+' unit</b></div>'
     +'<div class="stat"><small>Nilai stok (contoh)</small><b style="font-size:1.1rem">'+rp(nilai)+'</b></div>'
     +'<div class="stat"><small>Lead tercatat</small><b>'+leads.length+'</b></div>';
+  document.getElementById("set-dealer-name").value=SETTINGS.dealer||document.getElementById("dealer-name").textContent;
+  document.getElementById("set-wa").value=SETTINGS.wa||document.getElementById("dealer-wa").textContent;
+  document.getElementById("set-info").value=SETTINGS.info||document.getElementById("dealer-info").textContent;
   document.getElementById("own-promo-title").value=document.getElementById("promo-title").textContent;
   document.getElementById("own-promo-text").value=document.getElementById("promo-text").textContent;
   document.getElementById("owner-units").innerHTML="<tr><th>Unit</th><th>Harga (Rp)</th><th>Stok</th><th>Warna</th><th></th></tr>"
@@ -673,6 +712,16 @@ function renderOwner(){ if(!document.getElementById("owner").classList.contains(
 }
 if(new URLSearchParams(location.search).get("owner")==="1"){
   document.getElementById("owner").classList.add("on");
+  document.querySelectorAll("[data-owner-tab]").forEach(function(t){ t.addEventListener("click",function(){
+    var key=t.getAttribute("data-owner-tab");
+    document.querySelectorAll("[data-owner-tab]").forEach(function(x){ x.setAttribute("aria-selected", x===t ? "true" : "false"); });
+    document.querySelectorAll("[data-owner-pane]").forEach(function(pn){ pn.classList.toggle("on", pn.getAttribute("data-owner-pane")===key); });
+  }); });
+  document.getElementById("own-save-settings").addEventListener("click",function(){
+    SETTINGS={dealer:document.getElementById("set-dealer-name").value.trim(),
+      wa:document.getElementById("set-wa").value.trim(),
+      info:document.getElementById("set-info").value.trim()};
+    applySettings(); saveOwner(); refreshAll(); });
   document.getElementById("own-save-promo").addEventListener("click",function(){
     document.getElementById("promo-title").textContent=document.getElementById("own-promo-title").value;
     document.getElementById("promo-text").textContent=document.getElementById("own-promo-text").value; saveOwner(); renderOwner(); });
